@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar — pre-token protocols, priced</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>Launch Radar</h1>
+      <p class="tag">Pre-token protocols, priced at the market's own going rate — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<section class="controls" aria-label="Board controls">
+  <label class="search">
+    <span>Search</span>
+    <input id="q" type="search" placeholder="Protocol, category or chain…" autocomplete="off">
+  </label>
+  <label>
+    <span>Category</span>
+    <select id="cat"></select>
+  </label>
+  <label>
+    <span>Chain</span>
+    <select id="chain"></select>
+  </label>
+  <label>
+    <span>Sort</span>
+    <select id="sort">
+      <option value="rank">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7d momentum</option>
+      <option value="age">Age</option>
+      <option value="ratio">Comp ratio</option>
+    </select>
+  </label>
+  <label class="check">
+    <input id="watchOnly" type="checkbox">
+    <span>Watchlist only</span>
+  </label>
+  <div class="count" id="count"></div>
+</section>
+
+<main class="layout">
+  <section class="board" aria-label="Ranked board">
+    <table>
+      <thead>
+        <tr>
+          <th class="num">#</th><th>Protocol</th><th>Category</th><th class="num">TVL</th>
+          <th class="num">7d</th><th class="num">Implied value</th><th class="num">× TVL</th><th>Signals</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches those filters. Loosen one and the radar fills back up.</p>
+  </section>
+
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<section class="panels">
+  <article class="panel">
+    <h2>What the market pays today</h2>
+    <p class="note">Live-token protocols set the price of TVL in each category. The board borrows that rate — median market cap ÷ TVL, outliers trimmed, thin categories shrunk toward the global median of <strong id="globalRatio"></strong>.</p>
+    <div id="comps"></div>
+  </article>
+  <article class="panel">
+    <h2>How a row is priced</h2>
+    <div class="formula">implied = TVL × comp ratio × momentum × maturity × breadth</div>
+    <ul class="how">
+      <li><strong>Comp ratio</strong> — the category's median mcap/TVL among protocols whose token already trades.</li>
+      <li><strong>Momentum</strong> — 7-day TVL change, clamped, worth up to ±35%.</li>
+      <li><strong>Maturity</strong> — launch readiness by age: young protocols are discounted, three tokenless years earn a small haircut.</li>
+      <li><strong>Breadth</strong> — +2% per extra chain, up to five: more surfaces for a snapshot to catch.</li>
+    </ul>
+    <p class="note">Every row shows its own four numbers in the detail view, so any ranking can be argued with, not just trusted.</p>
+  </article>
+  <article class="panel">
+    <h2>Already trading — the yardsticks</h2>
+    <div id="live"></div>
+  </article>
+</section>
+
+<footer>
+  <p id="source"></p>
+  <p>Implied value is this radar's claim about launch-day worth if the record froze today — not a promise that a token launches, or when. Farm plans are a starting position, not financial advice.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
