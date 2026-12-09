@@ -2,7 +2,7 @@
 
 Which pre-token protocols are worth farming, and what would their token be worth if it launched today?
 
-Launch Radar reads a frozen DefiLlama snapshot (758 protocols, 40 of them on the pre-token watchlist) and prices every launch candidate at the rate the market already pays for TVL in its category. The output is a ranked board of 240 protocols, a dashboard that shows its work for every row, and a concrete farm plan — steps, costs, timelines — for each one.
+Launch Radar reads a frozen DefiLlama snapshot (758 protocols, 40 of them on the pre-token watchlist) and prices every launch candidate at the rate the market already pays for TVL in its category. The output is a ranked board of 178 protocols, a dashboard that shows its work for every row, and a concrete farm plan — steps, costs, timelines — for each one.
 
 ## The model
 
@@ -16,7 +16,7 @@ implied = TVL × comp ratio × momentum × maturity × breadth
 - **Maturity** — launch readiness by age. Under 90 days: ×0.75. Rising to ×1.00 at one year. After three tokenless years, a gentle haircut to ×0.92 — some windows close.
 - **Breadth** — +2% per extra chain (up to five). More chains, more surfaces for a snapshot to catch.
 
-Every row in `board.json` carries its four numbers, and the dashboard's detail view draws them as a waterfall, so any ranking can be argued with rather than trusted. Wrapped, staked, bridged and versioned products of live tokens are excluded from the early finds — WBTC is not waiting on a launch. The watchlist is covered in full; below its $50M floor the radar adds the 200 largest remaining launch candidates, because the floor is where the house started reading, not where a farmer should stop.
+Every row in `board.json` carries its four numbers, and the dashboard's detail view draws them as a waterfall, so any ranking can be argued with rather than trusted. Wrapped, staked, bridged and versioned products of live tokens are excluded from the early finds — WBTC is not waiting on a launch. The watchlist is covered in full; below its $50M floor the radar adds the largest remaining launch candidates (138 of them in this snapshot, for 178 rows in all), because the floor is where the house started reading, not where a farmer should stop.
 
 ## Farm plans
 
