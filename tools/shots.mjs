@@ -1,5 +1,6 @@
 // Capture the three hand-in screenshots from a built output directory.
-// Usage: node tools/shots.mjs <output-dir>   (needs puppeteer; PUPPETEER_PATH points at its install)
+// Usage: node tools/shots.mjs <output-dir>   (needs puppeteer)
+import puppeteer from 'puppeteer';
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
@@ -20,7 +21,6 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const port = server.address().port;
 
-const puppeteer = (await import(process.env.PUPPETEER_PATH || 'puppeteer')).default;
 const browser = await puppeteer.launch({ args: ['--no-sandbox', '--force-device-scale-factor=1'] });
 const page = await browser.newPage();
 await page.setViewport({ width: 1440, height: 900 });
