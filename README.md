@@ -1,5 +1,9 @@
 # Launch Radar
 
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/chloeimup1/launch-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/chloeimup1/launch-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
 Which pre-token protocols are worth farming, and what would their token be worth if it launched today?
 
 Launch Radar reads a frozen DefiLlama snapshot (758 protocols, 40 of them on the pre-token watchlist) and prices every launch candidate at the rate the market already pays for TVL in its category. The output is a ranked board of 178 protocols, a dashboard that shows its work for every row, and a concrete farm plan — steps, costs, timelines — for each one.
@@ -52,3 +56,7 @@ node tests/test.mjs
 Implied value is a claim about launch-day worth if the record froze today. It does not predict whether a token launches, or when, and a category rate built from two peers is a weaker claim than one built from fifteen — the dashboard says which is which. Farm plans are positioning, not financial advice; capital in any protocol can be lost.
 
 MIT licensed.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=1zmg5396&utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards</sub>
